@@ -1,4 +1,7 @@
 module.exports = {
-  presets: ["babel-expo"],
-  plugins: [["@babel/plugin-proposal-decorators", { legacy: true }]],
+  presets: ["babel-preset-expo"],
+  plugins: [
+    ["@babel/plugin-proposal-decorators", { legacy: true }],
+    "react-native-reanimated/plugin",
+  ],
 };
