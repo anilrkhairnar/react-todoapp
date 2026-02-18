@@ -1,10 +1,8 @@
-import database from "@/src/database";
+import { todosCollection } from "@/src/database";
 import { Q } from "@nozbe/watermelondb";
 import { useEffect, useState } from "react";
 
-export function useTodos() {
-  const todosCollection = database.get("todos");
-
+export const useTodos = () => {
   const [todos, setTodos] = useState([]);
 
   useEffect(() => {
@@ -25,10 +23,10 @@ export function useTodos() {
   }, []);
 
   return { todos };
-}
+};
 
 // Separate hooks for filtered tasks
-// export function useIncompleteTasks() {
+// export const useIncompleteTasks = () => {
 //   const [tasks, setTodos] = useState([]);
 
 //   useEffect(() => {
@@ -43,7 +41,7 @@ export function useTodos() {
 //   return tasks;
 // }
 
-// export function useCompletedTasks() {
+// export const useCompletedTasks = () => {
 //   const [tasks, setTodos] = useState([]);
 
 //   useEffect(() => {
@@ -59,31 +57,31 @@ export function useTodos() {
 // }
 
 // // Combined hook (alternative approach)
-// export function useTasksByCompletion() {
-//   const [incompleteTasks, setIncompleteTasks] = useState([]);
-//   const [completedTasks, setCompletedTasks] = useState([]);
-//   const [loading, setLoading] = useState(true);
+export const useTasksByCompletion = () => {
+  const [incompleteTasks, setIncompleteTasks] = useState([]);
+  const [completedTasks, setCompletedTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-//   useEffect(() => {
-//     // Subscribe to both queries
-//     const incompleteSub = todoCollection
-//       .query(Q.where("is_completed", false), Q.sortBy("position", Q.asc))
-//       .observe()
-//       .subscribe(setIncompleteTasks);
+  useEffect(() => {
+    // Subscribe to both queries
+    const incompleteSub = todosCollection
+      .query(Q.where("is_completed", false), Q.sortBy("created_at", Q.desc))
+      .observe()
+      .subscribe(setIncompleteTasks);
 
-//     const completedSub = todoCollection
-//       .query(Q.where("is_completed", true), Q.sortBy("completed_at", Q.desc))
-//       .observe()
-//       .subscribe(setCompletedTasks);
+    const completedSub = todosCollection
+      .query(Q.where("is_completed", true), Q.sortBy("updated_at", Q.desc))
+      .observe()
+      .subscribe(setCompletedTasks);
 
-//     setLoading(false);
+    setLoading(false);
 
-//     // Cleanup both subscriptions
-//     return () => {
-//       incompleteSub.unsubscribe();
-//       completedSub.unsubscribe();
-//     };
-//   }, []);
+    // Cleanup both subscriptions
+    return () => {
+      incompleteSub.unsubscribe();
+      completedSub.unsubscribe();
+    };
+  }, []);
 
-//   return { incompleteTasks, completedTasks, loading };
-// }
+  return { incompleteTasks, completedTasks, loading };
+};

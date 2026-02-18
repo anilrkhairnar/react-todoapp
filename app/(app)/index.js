@@ -19,7 +19,7 @@ import { MenuProvider } from "react-native-popup-menu";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // hooks import
-import { useTodos, useTodosActions } from "@/src/hooks";
+import { useTasksByCompletion, useTodos, useTodosActions } from "@/src/hooks";
 
 // MOCK DATA - Replace with WatermelonDB queries
 const MOCK_TASKS = [
@@ -59,6 +59,7 @@ export default function TasksScreen() {
 
   // Use custom hook to fetch todos from WatermelonDB
   const { todos } = useTodos();
+  const { incompleteTasks, completedTasks } = useTasksByCompletion();
   const { toggle, create, remove, update } = useTodosActions();
 
   // TODO: Replace with WatermelonDB operations
@@ -80,14 +81,14 @@ export default function TasksScreen() {
   };
 
   // Filter tasks
-  const incompleteTasks = todos.filter((t) => !t.isCompleted);
-  const completedTasks = todos.filter((t) => t.isCompleted);
+  // const incompleteTasks = todos.filter((t) => !t.isCompleted);
+  // const completedTasks = todos.filter((t) => t.isCompleted);
   const displayedIncompleteTasks = incompleteTasks;
   const displayedCompletedTasks = showCompleted ? completedTasks : [];
 
   return (
     <MenuProvider>
-      <SafeAreaView style={{ flex: 1 }}>
+      <SafeAreaView edges={"top"} style={{ flex: 1 }}>
         <View style={styles.container}>
           <StatusBar
             barStyle="dark-content"
@@ -154,6 +155,7 @@ export default function TasksScreen() {
                     </View>
                   )}
                   <TaskItem
+                    key={item.id}
                     task={item}
                     onToggle={() => handleToggleTask(item)}
                     onPress={() => setSelectedTask(item)}
@@ -188,7 +190,6 @@ export default function TasksScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    position: "relative",
     backgroundColor: Colors.background,
   },
   header: {

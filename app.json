@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "todoApp",
-    "slug": "todoApp",
+    "slug": "todoapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -51,7 +51,10 @@
             "extraPods": [
               {
                 "name": "simdjson",
-                "configurations": ["Debug", "Release"],
+                "configurations": [
+                  "Debug",
+                  "Release"
+                ],
                 "path": "../node_modules/@nozbe/simdjson",
                 "modular_headers": true
               }
@@ -62,11 +65,23 @@
       "expo-secure-store",
       "expo-sqlite",
       "@react-native-community/datetimepicker",
-      ["@morrowdigital/watermelondb-expo-plugin", { "disableJsi": true }]
+      [
+        "@morrowdigital/watermelondb-expo-plugin",
+        {
+          "disableJsi": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e6f5287c-5043-4a58-8645-98a38095a721"
+      }
+    },
+    "owner": "devsark"
   }
 }

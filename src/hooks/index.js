@@ -1,4 +1,24 @@
+import {
+  clearLocalProfile,
+  getLocalProfile,
+  getProfile,
+  isProfileComplete,
+  saveProfileLocally,
+  updateProfile,
+  uploadAvatar,
+} from "./useProfiles";
 import { useTodosActions } from "./useTodoActions";
-import { useTodos } from "./useTodos";
+import { useTasksByCompletion, useTodos } from "./useTodos";
 
-export { useTodos, useTodosActions };
+export {
+  clearLocalProfile,
+  getLocalProfile,
+  getProfile,
+  isProfileComplete,
+  saveProfileLocally,
+  updateProfile,
+  uploadAvatar,
+  useTasksByCompletion,
+  useTodos,
+  useTodosActions,
+};

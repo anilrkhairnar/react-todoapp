@@ -1,0 +1,16 @@
+import { Stack } from "expo-router";
+
+export default function AuthLayout() {
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: "transparent" },
+      }}
+    >
+      <Stack.Screen name="Login" />
+      <Stack.Screen name="Signup" />
+      <Stack.Screen name="ForgotPassword" />
+    </Stack>
+  );
+}
